@@ -1,6 +1,58 @@
-<!-- koa-sentient-linguistic-20261221:begin -->
-> **Orientation linguistique (21 décembre 2026, candidate).** Compréhension linguistique et composition sémantique candidate; ne possède ni le dictionnaire ni le canon. Voir [[SenTient-et-ressources-linguistiques]] pour la cible, les limites et les routes vers les sources propriétaires. La description RC3 ci-dessous est historique; le profil strict et le raccord GF sont à développer/valider indépendamment.
-<!-- koa-sentient-linguistic-20261221:end -->
+# Architecture and Data Flow
+
+## Target architecture and current state
+
+The strict/RGL linguistic engine is the main direction of the redesign. The RC3 services in the appendix are reconciliation history, not mandatory dependencies.
+
+```mermaid
+flowchart TD
+    T["Text + provenance"] --> A["GF / RGL: trees and surface witnesses"]
+    L["diK / GF-WordNet: forms and senses"] --> A
+    A --> F["Frames, roles, operators, alternatives"]
+    F --> C["Lexical context / Skope graph"]
+    C --> M["Discourse memory — planned"]
+    C --> R["Candidate dossier, source and scope"]
+    M -.-> R
+    R --> V{"Explicit selection and checks"}
+    V -->|Qualified private scope| K["Kristalizer + Kit / Framework"]
+    K --> S["SemantiK / GF"]
+    S --> O["FR / EN realization"]
+    V -->|Ambiguous or unsupported| D["Defer and preserve evidence"]
+```
+
+The connections to discourse memory represent a development target, not a delivered module. Strict private cycles have been observed; private projection from RGL witnesses awaits Pack 31 qualification. Textual output alone does not establish semantic equivalence.
+
+## Current pipeline
+
+1. Preserve exact text, its identifier, language and, when supplied, the source and offsets.
+2. Analyze using the finite strict engine and native GF/RGL; retain competing trees, scopes and budget limits.
+3. Bind roles to lexical observations and identity candidates without inferring a QID/KQ from a lexical identifier.
+4. Verify relevant Skope edges in read-only mode. RGL30's calibrated relations are P31, P279, P37 and P50, not the full set of Wikidata properties.
+5. Return hypotheses and provenance. No candidate in a bounded search does not prove global absence.
+6. For an explicit private selection and an eligible source: verify bytes and native contracts, construct a private graph, then realize and reanalyze FR/EN. Unprojected values and qualifiers remain in the evidence.
+7. Any production admission must go through the responsible authorities and applicable checks; analysis never implies admission.
+
+## Strict engine code locations
+
+Within the SenTient repository (resolve the actual installed root through C0 and the profile):
+
+| Code | Role |
+| --- | --- |
+| `src/sentient_linguistic/__main__.py`, `contracts.py` | CLI, inputs and evidence |
+| `engine.py`, `syntax.py` | Orchestration and strict constructions |
+| `resources.py`, `normalizer.py` | Indexed access to Skope and diK V6 |
+| `federation.py`, `wordnet_supply.py` | Lexical resources and competing senses |
+| `rgl_bridge.py`, `rgl_native.py`, `rgl_parse.py`, `rgl_semantics.py` | Native GF-RGL route and semantic hypotheses |
+| `private_cycle.py`, `native_builder.py`, `realization.py`, `transport.py` | Private native cycle and realization |
+| `rgl_projection.py` | Delivered in Pack 31: private RGL selection, qualification pending |
+
+The semantic discourse memory design is detailed in [[Discourse Comprehension|Comprehension-du-discours]]. Do not create another dictionary, a new 121.8-million-entity index or a second canonical knowledge format for this layer.
+
+---
+
+## Appendix — historical RC3 prototype (October 27, 2026 review)
+
+These observations are preserved for potential RC3 maintenance and do not describe the current strict route.
 
 # Architecture and data flow
 

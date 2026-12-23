@@ -1,58 +1,45 @@
-<!-- koa-sentient-linguistic-20261221:begin -->
-> **Orientation linguistique (21 décembre 2026, candidate).** Compréhension linguistique et composition sémantique candidate; ne possède ni le dictionnaire ni le canon. Voir [[SenTient-et-ressources-linguistiques]] pour la cible, les limites et les routes vers les sources propriétaires. La description RC3 ci-dessous est historique; le profil strict et le raccord GF sont à développer/valider indépendamment.
-<!-- koa-sentient-linguistic-20261221:end -->
+# SenTient — from language to knowledge and back
 
-# SenTient
+**Status as of December 23, 2026.** The strict/RGL **0.3.0 candidate profile is installed** (RGL30 report). Pack 31 / profile 0.4.0 has been delivered for qualification; its Windows execution report is still pending. The RC3 version of the historical prototype is neither the strict engine version nor a production certification.
 
-**Semantic Entity Intelligent Transformation** — a hybrid entity-reconciliation and contextual disambiguation project aimed at Wikidata/Wikibase knowledge graphs.
+## Mission
 
-**Declared version:** `1.0.0-RC3` (`package.json`, `config/orchestration/environment.json`)  
-**Snapshot reviewed:** October 27, 2026  
-**Status:** Components implemented in source, **end-to-end integration not verified**. No production-readiness or benchmark guarantee is implied by the version label.
+SenTient is kOA's symbolic linguistic engine. Its mission is to transform natural-language text into structured knowledge semantics and to realize that knowledge in a human language. The strict profile uses neither LLMs nor learned models at runtime. AI can help develop the software without becoming a required runtime component.
 
-SenTient is more than a conceptual design: this source snapshot includes a Flask semantic service, Java reconciliation/scoring classes, a DuckDB storage adapter, Solr/OpenTapioca assets, JSON schemas, and React components. It is also **not** a demonstrated fully integrated release. This wiki describes what the snapshot actually contains and explicitly marks gaps.
+> Natural language ⇄ grammatical and semantic structures ⇄ native Kristal ⇄ natural language.
 
-## Architecture
+Example: "Victor Hugo wrote Les Misérables." The engine looks for the author role, candidate identities of the work and person, and evidence of their relations. A candidate Kristal can then be constructed by the owning components under their contracts. The same content can be realized in French and English. A grammatical hypothesis, a candidate identity, an observed relation and an admitted assertion must never be confused.
 
-The intended reconciliation path is:
+## What SenTient can already do
 
-1. **Entity discovery:** Solr/OpenTapioca-style candidate lookup from raw text.
-2. **Contextual disambiguation:** Flask/Sentence Transformers scores candidates against Elasticsearch descriptions and may infer a Wikidata property.
-3. **Adjudication:** Java combines popularity (40%), Falcon context (30%), and normalized spelling similarity (30%).
-4. **State and persistence:** OpenRefine-derived `Cell`/`Recon` models and DuckDB sidecar tables track candidate state and feedback.
-5. **UI:** a React virtual grid and confidence bar are present as components, pending verification of a complete frontend.
+- Analyze certain French and English constructions using native GF, the RGL resource grammar and existing lexical resources.
+- Retain competing senses, identities and relations instead of arbitrarily selecting one.
+- Query existing indexes and check Skope relational edges in read-only mode.
+- Relate diK lexical observations, GF-WordNet functions and external identifiers without treating them as equivalent.
+- In previously qualified, explicitly scoped private cycles, construct native Kristals and perform GF and SemantiK round trips in French and English.
+- Report incomplete analyses, coverage limits, ambiguities and qualification failures.
 
-**Important:** the Java Solr response parser currently returns an empty list, and SenTient's servlet command handlers are not registered in the supplied source. The design is therefore **not an operational end-to-end pipeline in this snapshot**.
+**RGL30:** 24 qualification inputs; 45 of 45 strict relation pairs retained; 64 RGL candidate pairs; 15 inputs supported by at least one route, including five new inputs supported only by RGL. These are candidates, not newly admitted knowledge; the sets overlap. The general bridge from RGL analyses to native construction is being qualified through Pack 31.
 
-See [[Architecture-and-Data-Flow]] for source-by-source implementation details.
+## Understanding paragraphs: the next major capability
 
-## Current source-level capabilities
+The goal is not simply to analyze independent sentences. SenTient must connect sentences within a document, resolve pronouns and references, maintain identities and track events, context and scope.
 
-| Component | Available code | Not yet demonstrated |
-| --- | --- | --- |
-| Falcon service | `GET /api/v1/health`, `POST /api/v1/disambiguate` in `src/main.py` | End-to-end deployed service with indexed Elasticsearch and reproducible QA |
-| Solr/OpenTapioca | Solr configuration, tagging requests, bundled OpenTapioca source | A populated index and working Java candidate parser |
-| Java orchestrator | Async requests, consensus scoring, matching threshold branches | Functional registered HTTP commands and successful integration |
-| DuckDB sidecar | Tables, inserts, row reads, feedback-log method | Persisted/rehydrated UI flow tested at scale |
-| React UI | Virtual grid and confidence bar source components | Complete build, server connectivity, production security |
+Target example: "Victor Hugo was a French writer. He wrote Les Misérables. This novel was published in 1862." Connect "He" to Victor Hugo and "This novel" to the referenced work, then compose observations with their evidence. Discourse comprehension **has not yet been qualified**; see [[Discourse Comprehension|Comprehension-du-discours]].
 
-## Version and maturity
+## Responsibilities within kOA
 
-Older technical documents labelled the architecture `1.0.0-FINAL` and `IMPLEMENTED`, while the root README and project metadata declare `1.0.0-RC3`. Neither label alone proves operational readiness. We use **`1.0.0-RC3` as the declared metadata version** and describe individual modules as *implemented in source* or *integration pending*. Accuracy, recall, throughput and latency have **not** been measured or established from this archive.
+SenTient orchestrates resources but does not own the dictionary, external indexes or canon. GF/RGL analyze and realize language; diK provides lexical resources and resolutions; Skope provides external candidates and relations; Kristalizer, the Kit and Framework govern native objects; SemantiK contributes to their realization; EncyKlopedia provides, among other things, documentary sources. Encyclopedia's AI-assisted text processing remains a separate route.
 
-## Getting started safely
+## Navigation
 
-1. Read the root repository `README.md` and the capitalized `Docs/` directory.
-2. Inspect `docker-compose.yml` and run `docker compose config` before any experimental build.
-3. Check known issues: missing `data/models/` needed by a Dockerfile `COPY`, unregistered Java command handlers, incomplete Solr response parsing, and missing root frontend entry/build files in this snapshot.
-4. Do not expose the development services publicly: the checked-in Compose file disables Elasticsearch security.
-5. If a Falcon service runs, use `GET /api/v1/health`, and check **`elasticsearch_connected`** rather than trusting only the static `healthy` field.
+- [[Architecture and Data Flow|Architecture-and-Data-Flow]] — current architecture and separation of authority.
+- [[SenTient and Linguistic Resources|SenTient-et-ressources-linguistiques]] — existing resources and indexes.
+- [[Implementation Status|Implementation-Status]] — evidence, limits and candidate profiles.
+- [[Discourse Comprehension|Comprehension-du-discours]] — semantic memory, coreference and cross-sentence composition.
+- [[Services and API|Services-and-API]] — local strict entry point and contracts.
+- [[Validation and Risks|Validation-and-Risks]] — roadmap and qualification gates.
+- [[AI Navigation|Navigation-IA]] — handoff instructions for people and AI assistants.
+- [[RC3 History|Historique-RC3]] — preserved historical reconciliation prototype, not a required dependency of the strict engine.
 
-## Wiki pages
-
-- [[Implementation-Status]] — verified source features and gaps
-- [[Architecture-and-Data-Flow]] — modules, scoring, data contracts and sidecar
-- [[Services-and-API]] — routes, config, ports and setup cautions
-- [[Validation-and-Risks]] — tests, priorities, and release gates
-
-The repository documentation provides more detailed implementation references: `Docs/00_ARCHITECTURE_BLUEPRINT.md` through `Docs/07_QA_AND_VALIDATION.md` (capital **D**). This wiki is a guide to the project; it is not a substitute for the code or reproducible test results.
+Current owner documentation, contracts, AGENTS instructions and qualification results take precedence over the wiki. No implicit canon modification, activation or publication.
